@@ -1,0 +1,26 @@
+<script>
+function handleSearch() {
+    let query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if(query === "") return;
+
+    // dictionnaire des pages
+    const pages = {
+        "france": "france.html",
+        "etats-unis": "usa.html",
+        "usa": "usa.html",
+        "japon": "japon.html",
+        "bresil": "bresil.html",
+        "allemagne": "allemagne.html",
+        "chine": "chine.html",
+        "inde": "inde.html",
+        "royaume-uni": "uk.html"
+    };
+
+    if(pages[query]){
+        window.location.href = pages[query];
+    } else {
+        alert("Pays non trouvé 😅");
+    }
+}
+</script>

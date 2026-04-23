@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Liste des pays - WorldWiki</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f6f6f6;
+}
+
+header{
+    background:#fff;
+    padding:10px 20px;
+    border-bottom:1px solid #ccc;
+    display:flex;
+    justify-content:space-between;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:220px;
+    background:#f0f0f0;
+    padding:15px;
+}
+
+.sidebar a{
+    display:block;
+    margin:5px 0;
+    color:#3366cc;
+    text-decoration:none;
+}
+
+.content{
+    flex:1;
+    background:white;
+    padding:20px;
+}
+
+/* LISTE */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:10px;
+}
+
+.country{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px;
+    border:1px solid #ccc;
+    cursor:pointer;
+    background:#fff;
+}
+
+.country:hover{
+    background:#eee;
+}
+
+.country img{
+    width:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🌍 WorldWiki</h2>
+
+<input id="search" placeholder="Rechercher un pays..." onkeyup="filter()">
+</header>
+
+<div class="container">
+
+<div class="sidebar">
+<b>Navigation</b>
+<a href="index.html">Accueil</a>
+<a href="liste.html">Liste des pays</a>
+</div>
+
+<div class="content">
+
+<h1>Liste des pays</h1>
+
+<div id="list" class="grid"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const countries = [
+{name:"France",code:"fr"},
+{name:"États-Unis",code:"us"},
+{name:"Japon",code:"jp"},
+{name:"Chine",code:"cn"},
+{name:"Allemagne",code:"de"},
+{name:"Brésil",code:"br"},
+{name:"Inde",code:"in"},
+{name:"Canada",code:"ca"},
+{name:"Italie",code:"it"},
+{name:"Espagne",code:"es"},
+{name:"Mexique",code:"mx"},
+{name:"Argentine",code:"ar"},
+{name:"Australie",code:"au"},
+{name:"Égypte",code:"eg"},
+{name:"Turquie",code:"tr"},
+{name:"Russie",code:"ru"},
+{name:"Corée du Sud",code:"kr"},
+{name:"Afrique du Sud",code:"za"},
+{name:"Maroc",code:"ma"},
+{name:"Suisse",code:"ch"},
+{name:"Belgique",code:"be"},
+{name:"Pays-Bas",code:"nl"},
+{name:"Suède",code:"se"},
+{name:"Norvège",code:"no"},
+{name:"Finlande",code:"fi"},
+{name:"Danemark",code:"dk"},
+{name:"Portugal",code:"pt"},
+{name:"Grèce",code:"gr"},
+{name:"Pologne",code:"pl"},
+{name:"Autriche",code:"at"}
+];
+
+function render(list){
+let html="";
+list.forEach(c=>{
+html+=`
+<div class="country" onclick="show('${c.name}')">
+<img src="https://flagcdn.com/w40/${c.code}.png">
+${c.name}
+</div>
+`;
+});
+document.getElementById("list").innerHTML=html;
+}
+
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=countries.filter(c=>c.name.toLowerCase().includes(q));
+render(filtered);
+}
+
+function show(name){
+alert("Tu as cliqué sur : " + name);
+}
+
+render(countries);
+
+</script>
+
+</body>
+</html>

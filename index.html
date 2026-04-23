@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>WorldWiki</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#f6f6f6;
+}
+
+/* HEADER */
+header{
+    background:#ffffff;
+    border-bottom:1px solid #ccc;
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logo{
+    font-weight:bold;
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    background:#f0f0f0;
+    padding:15px;
+}
+
+.sidebar a{
+    display:block;
+    margin:5px 0;
+    color:#3366cc;
+    text-decoration:none;
+}
+
+/* CONTENT */
+.content{
+    flex:1;
+    background:white;
+    padding:20px;
+}
+
+/* ARTICLE */
+.article{
+    display:flex;
+    gap:20px;
+}
+
+/* IMAGE */
+.infobox{
+    width:250px;
+    border:1px solid #ccc;
+    background:#f9f9f9;
+    padding:10px;
+}
+
+.infobox img{
+    width:100%;
+}
+
+/* TEXT */
+.text{
+    flex:1;
+}
+
+/* SEARCH */
+.search input{
+    padding:6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🌍 WorldWiki</div>
+
+<div class="search">
+<input id="search" placeholder="Rechercher un pays">
+<button onclick="search()">🔍</button>
+</div>
+</header>
+
+<div class="container">
+
+<div class="sidebar">
+<b>Navigation</b>
+
+<a href="#">Accueil</a>
+<a href="#">Liste des pays</a>
+<a href="#">Continents</a>
+<a href="#">Capitales</a>
+</div>
+
+<div class="content">
+
+<h1>Bienvenue sur WorldWiki</h1>
+
+<div class="article">
+
+<div class="infobox">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg">
+<p><b>Le monde</b></p>
+<p>Population : 8 milliards</p>
+<p>Pays : 195</p>
+</div>
+
+<div class="text">
+
+<p>
+WorldWiki est une encyclopédie libre qui permet de découvrir les pays du monde.
+Elle s’inspire de Wikipédia et propose des informations sur la géographie,
+la culture, la population et l’histoire des pays.
+</p>
+
+<p>
+Le monde est composé de 195 pays reconnus, répartis sur plusieurs continents.
+Chaque pays possède sa propre culture, sa langue et son histoire.
+</p>
+
+<p>
+Grâce à WorldWiki, vous pouvez rechercher un pays et obtenir rapidement ses informations principales.
+</p>
+
+</div>
+
+</div>
+
+<h2>Pays populaires</h2>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;">
+
+<div onclick="show('france')">🇫🇷 France</div>
+<div onclick="show('usa')">🇺🇸 États-Unis</div>
+<div onclick="show('japon')">🇯🇵 Japon</div>
+<div onclick="show('chine')">🇨🇳 Chine</div>
+<div onclick="show('allemagne')">🇩🇪 Allemagne</div>
+<div onclick="show('bresil')">🇧🇷 Brésil</div>
+<div onclick="show('inde')">🇮🇳 Inde</div>
+<div onclick="show('canada')">🇨🇦 Canada</div>
+<div onclick="show('italie')">🇮🇹 Italie</div>
+<div onclick="show('espagne')">🇪🇸 Espagne</div>
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const countries={
+france:{name:"France",img:"https://flagcdn.com/w320/fr.png",cap:"Paris",pop:"67M"},
+usa:{name:"États-Unis",img:"https://flagcdn.com/w320/us.png",cap:"Washington",pop:"331M"},
+japon:{name:"Japon",img:"https://flagcdn.com/w320/jp.png",cap:"Tokyo",pop:"125M"},
+chine:{name:"Chine",img:"https://flagcdn.com/w320/cn.png",cap:"Pékin",pop:"1.4B"},
+allemagne:{name:"Allemagne",img:"https://flagcdn.com/w320/de.png",cap:"Berlin",pop:"83M"},
+bresil:{name:"Brésil",img:"https://flagcdn.com/w320/br.png",cap:"Brasilia",pop:"214M"},
+inde:{name:"Inde",img:"https://flagcdn.com/w320/in.png",cap:"New Delhi",pop:"1.4B"},
+canada:{name:"Canada",img:"https://flagcdn.com/w320/ca.png",cap:"Ottawa",pop:"38M"},
+italie:{name:"Italie",img:"https://flagcdn.com/w320/it.png",cap:"Rome",pop:"60M"},
+espagne:{name:"Espagne",img:"https://flagcdn.com/w320/es.png",cap:"Madrid",pop:"47M"}
+};
+
+function show(q){
+if(countries[q]){
+let c=countries[q];
+
+document.getElementById("result").innerHTML=`
+<div class="article">
+<div class="infobox">
+<img src="${c.img}">
+<p><b>${c.name}</b></p>
+<p>Capitale : ${c.cap}</p>
+<p>Population : ${c.pop}</p>
+</div>
+<div class="text">
+<p>${c.name} est un pays du monde avec une histoire riche et une culture unique.</p>
+<p>Ce pays possède une population importante et une capitale connue.</p>
+</div>
+</div>`;
+}else{
+document.getElementById("result").innerHTML="<p>Pays non trouvé</p>";
+}
+}
+
+function search(){
+let q=document.getElementById("search").value.toLowerCase();
+show(q);
+}
+
+</script>
+
+</body>
+</html>
